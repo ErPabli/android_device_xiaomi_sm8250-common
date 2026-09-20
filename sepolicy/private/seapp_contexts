@@ -6,3 +6,9 @@ user=bluetooth seinfo=default domain=bluetooth type=bluetooth_data_file
 
 # Xiaomi MediaEditor
 user=_app seinfo=platform name=com.miui.mediaeditor domain=miui_mediaeditor_app type=app_data_file levelFrom=all
+
+# Xiaomi AI Service - allow downloaded Taiyi native plugins
+# Main process
+user=_app seinfo=platform name=com.xiaomi.aiservice domain=priv_app_36 type=privapp_data_file levelFrom=user
+# Secondary processes (:ocr, etc.)
+user=_app seinfo=platform name=com.xiaomi.aiservice:* domain=priv_app_36 type=privapp_data_file levelFrom=user
