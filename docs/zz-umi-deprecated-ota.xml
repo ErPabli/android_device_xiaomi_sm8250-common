@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <remote name="umi-deprecated-ota" fetch="https://github.com/" />
+  <project path="bootable/deprecated-ota"
+           name="aosp-mirror-neo/platform_bootable_deprecated-ota"
+           remote="umi-deprecated-ota"
+           revision="d9145a6f8e393e5925d43c402da98da5dd6dff76"
+           upstream="android17-release" />
+</manifest>

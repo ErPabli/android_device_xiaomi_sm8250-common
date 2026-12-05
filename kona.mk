@@ -4,11 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# AOSPA QCOM common evaluates the platform during product configuration.
+TARGET_BOARD_PLATFORM := kona
+
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
-# Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
+# AOSPA Calcite: inherit the actual Qualcomm common tree (not the absent CAF legacy path).
+# The previous inherit-product-if-exists silently skipped these common platform definitions.
+$(call inherit-product, device/qcom/common/common.mk)
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -97,8 +101,13 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@6.0-impl \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.audio.service \
-    android.hardware.bluetooth.audio-impl \
     android.hardware.soundtrigger@2.3-impl
+
+# CLO-UMI-1059: AOSPA Calcite's AOSP Bluetooth Audio AIDL provider explicitly
+# rejects service registration, but its module installs a VINTF fragment that
+# advertises IBluetoothAudioProviderFactory/default. Bluetooth then blocks
+# indefinitely waiting for that nonexistent service. Leave the AIDL provider
+# uninstalled so the stack selects the device's declared QTI HIDL audio HAL.
 
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
@@ -151,23 +160,14 @@ $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservic
 # Consumer IR
 ifneq ($(TARGET_IS_TABLET),true)
 PRODUCT_PACKAGES += \
-    android.hardware.ir-service.lineage
+    android.hardware.ir-service.xiaomi
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 endif
 
-# Device-specific settings
-PRODUCT_PACKAGES += \
-    XiaomiParts
-
-# Modular Xiaomi hardware features
-$(call inherit-product, packages/apps/XiaomiParts/parts.mk)
-
-TARGET_USE_SATURATIONSLIDER := true
-TARGET_SUPPORTS_NOTGAMETURBO := true
-TARGET_USE_THERMALPROFILES := true
-TARGET_USE_HBM := true
+# RisingOS XiaomiParts is not present in the AOSPA tree.
+# Leave its optional settings integration disabled until the base ROM compiles.
 
 # Display
 PRODUCT_PACKAGES += \
@@ -358,12 +358,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
-    hardware/google/pixel/pixelstats \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
-    hardware/qcom-caf/common/libqti-perfd-client \
-    hardware/xiaomi \
-    vendor/qcom/opensource/usb/etc
+    hardware/xiaomi
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -377,7 +372,6 @@ PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
     xiaomi-telephony-stub
 
 # Thermal

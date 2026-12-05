@@ -6,6 +6,7 @@
 
 android_app {
     name: "XiaomiParts",
+    enabled: false, // AOSPA base: LineageOS settings resources unavailable.
 
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],

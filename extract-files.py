@@ -22,6 +22,7 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libheif.so'),
     'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
         .add_needed('libgui_shim.so')
+        .add_needed('libgui_shim_umi.so')
         .add_needed('libaudiobase.so'),
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libinput_shim.so'),
