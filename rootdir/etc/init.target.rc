@@ -41,6 +41,11 @@ on init
     write /dev/stune/top-app/schedtune.colocate 1
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    # CLO-UMI-970: Qualcomm TEE must precede Keymaster for vold metadata encryption.
+    # Porting reference: working Pixel 3/4 Qualcomm init.hardware.rc startup order.
+    wait /dev/qseecom
+    start vendor.qseecomd
+    start keymaster-4-0
     chown system system /sys/devices/platform/soc/${ro.boot.bootdevice}/auto_hibern8
     chmod 0660 /sys/devices/platform/soc/${ro.boot.bootdevice}/auto_hibern8
     chown system system /proc/last_kmsg
