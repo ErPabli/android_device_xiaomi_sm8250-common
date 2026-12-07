@@ -1,0 +1,38 @@
+// Xiaomi SM8250 compatibility shims.
+//
+// Kept device-side deliberately so AOSPA/Lineage shared projects
+// remain unmodified.
+
+cc_library {
+    name: "libgui_shim_umi",
+    // Distinct SONAME: coexist with LineageOS libgui_shim for legacy clients.
+    srcs: [
+        "libgui/SurfaceComposerClientA17.cpp",
+    ],
+    shared_libs: [
+        "libbinder",
+        "libgui",
+        "libutils",
+    ],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}
+
+cc_library {
+    name: "libinput_shim_umi",
+    stem: "libinput_shim",
+    srcs: [
+        "libinput/android_view_KeyEvent.cpp",
+        "libinput/Input.cpp",
+    ],
+    include_dirs: [
+        "frameworks/native/include",
+        "frameworks/native/libs/ui/include",
+    ],
+    shared_libs: [
+        "libandroid_runtime",
+        "libinput",
+    ],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}
