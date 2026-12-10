@@ -6,6 +6,16 @@
 
 # Block devices
 /dev/block/platform/soc/1d84000.ufshc/by-name/msadp                                                 u:object_r:vendor_efs_boot_dev:s0
+# CLO-UMI-1246: restore Kona modem EFS labels omitted by modern QCOM policy.
+# Match LineageOS legacy-um generic/vendor/kona/file_contexts; no new allow rules.
+/dev/block/platform/soc/1d84000\.ufshc/by-name/fsc    u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/fsg    u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/modemst1    u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/modemst2    u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/mdm1m9kefs1    u:object_r:vendor_efs_boot_dev:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/mdm1m9kefs2    u:object_r:vendor_efs_boot_dev:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/mdm1m9kefs3    u:object_r:vendor_efs_boot_dev:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/mdmddr    u:object_r:vendor_efs_boot_dev:s0
 # CLO-UMI-995: label Qualcomm SSD partition with upstream vendor type already permitted to tee.
 # qseecomd was denied direct blk_file access to an unlabeled block_device at boot.
 /dev/block/platform/soc/1d84000\.ufshc/by-name/ssd                                                   u:object_r:vendor_ssd_block_device:s0
