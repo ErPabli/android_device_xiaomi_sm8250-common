@@ -1,3 +1,5 @@
+# CLO-UMI-1262: initialize and reset libperfmgr state.
+set_prop(vendor_init, vendor_umi_powerhal_prop)
 set_prop(vendor_init, vendor_alarm_boot_prop)
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, vendor_ssr_prop)

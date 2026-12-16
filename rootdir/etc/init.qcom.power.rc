@@ -53,13 +53,10 @@ on property:sys.boot_completed=1
 
     # Setup runtime schedTune
     write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/foreground/schedtune.prefer_high_cap 0
     write /dev/stune/foreground/schedtune.boost 0
     write /dev/stune/schedtune.prefer_idle 0
-    write /dev/stune/schedtune.prefer_high_cap 0
     write /dev/stune/schedtune.boost 0
     write /dev/stune/top-app/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.prefer_high_cap 0
     write /dev/stune/top-app/schedtune.boost 10
 
     # Setup runtime blkio
@@ -77,6 +74,32 @@ on property:init.svc.recovery=running
     trigger enable-low-power
 
 on early-init
+    # CLO-UMI-1262: five-child limit; camera-daemon is created in on init.
+    mkdir /dev/stune/background 0755 system system
+    chown system system /dev/stune/background/tasks
+    chmod 0664 /dev/stune/background/tasks
+    chown system system /dev/stune/background/cgroup.procs
+    chmod 0664 /dev/stune/background/cgroup.procs
+    mkdir /dev/stune/foreground 0755 system system
+    chown system system /dev/stune/foreground/tasks
+    chmod 0664 /dev/stune/foreground/tasks
+    chown system system /dev/stune/foreground/cgroup.procs
+    chmod 0664 /dev/stune/foreground/cgroup.procs
+    mkdir /dev/stune/top-app 0755 system system
+    chown system system /dev/stune/top-app/tasks
+    chmod 0664 /dev/stune/top-app/tasks
+    chown system system /dev/stune/top-app/cgroup.procs
+    chmod 0664 /dev/stune/top-app/cgroup.procs
+    mkdir /dev/stune/audio-app 0755 system system
+    chown system system /dev/stune/audio-app/tasks
+    chmod 0664 /dev/stune/audio-app/tasks
+    chown system system /dev/stune/audio-app/cgroup.procs
+    chmod 0664 /dev/stune/audio-app/cgroup.procs
+    chown system system /dev/stune/tasks
+    chmod 0664 /dev/stune/tasks
+    chown system system /dev/stune/cgroup.procs
+    chmod 0664 /dev/stune/cgroup.procs
+
     # configure governor settings
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
     write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us 500
@@ -107,13 +130,10 @@ on init
     write /dev/cpuset/system-background/cpus 0-5
     write /dev/cpuset/restricted/cpus 2-5
     write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/foreground/schedtune.prefer_high_cap 1
     write /dev/stune/foreground/schedtune.boost 100
     write /dev/stune/schedtune.prefer_idle 1
-    write /dev/stune/schedtune.prefer_high_cap 1
     write /dev/stune/schedtune.boost 100
     write /dev/stune/top-app/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.prefer_high_cap 1
     write /dev/stune/top-app/schedtune.boost 100
 
     # Boot time fs tuning
@@ -154,6 +174,8 @@ on init
     chown system system /dev/stune/camera-daemon
     chown system system /dev/stune/camera-daemon/tasks
     chmod 0664 /dev/stune/camera-daemon/tasks
+    chown system system /dev/stune/camera-daemon/cgroup.procs
+    chmod 0664 /dev/stune/camera-daemon/cgroup.procs
 
     # set default schedTune value for camera-daemon
     write /dev/stune/camera-daemon/schedtune.prefer_idle 1

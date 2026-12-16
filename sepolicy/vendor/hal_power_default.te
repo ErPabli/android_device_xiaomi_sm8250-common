@@ -1,3 +1,10 @@
+# CLO-UMI-1262: required by libperfmgr, adapted from LineageOS libperfmgr/vendor and qcom/vendor policy.
+set_prop(hal_power_default, vendor_umi_powerhal_prop)
+hal_client_domain(hal_power_default, hal_thermal)
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+rw_dir_file(hal_power_default, vendor_sysfs_devfreq)
+rw_dir_file(hal_power_default, vendor_sysfs_kgsl)
+
 allow hal_power_default sysfs_touchpanel:dir search;
 allow hal_power_default sysfs_touchpanel:file rw_file_perms;
 

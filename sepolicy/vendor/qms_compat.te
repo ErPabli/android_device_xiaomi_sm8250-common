@@ -1,0 +1,5 @@
+# Match Xiaomi Cupid commit 1fd74ff16b57bb9898fb54b329ebc83629d1a4ac.
+# Keep the vendor Binder endpoint separate from ordinary vendor_qms_service.
+type vendor_qms_vndservice, vndservice_manager_type;
+
+allow vendor_qms vendor_qms_vndservice:service_manager { add find };

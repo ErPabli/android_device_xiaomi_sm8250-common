@@ -7,3 +7,6 @@ type motor_device, dev_type;
 type sound_device, dev_type;
 
 type ultrasound_device, dev_type;
+
+# Legacy consumer IR device nodes.
+type lirc_device, dev_type;

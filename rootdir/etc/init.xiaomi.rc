@@ -84,6 +84,11 @@ on boot && property:ro.boot.product.hardware.sku=nfc
     enable secureelement-hal_1_2
     enable vendor.nfc_hal_service
 
+# CLO-UMI-1154: UMI has NFC even without the legacy libinit SKU property.
+# Keep the original SKU-dependent behavior for all other devices.
+on boot && property:ro.product.vendor.device=umi
+    enable vendor.nfc_hal_service
+
 # NVMAC
 on property:init.svc.vendor.nv_mac=stopped
     start vendor.btmac-sh

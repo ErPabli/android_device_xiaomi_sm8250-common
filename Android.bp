@@ -7,11 +7,7 @@
 soong_namespace {
     imports: [
         "hardware/google/interfaces",
-        "hardware/google/pixel",
-        "hardware/lineage/interfaces/power-libperfmgr",
-        "hardware/qcom-caf/common/libqti-perfd-client",
         "hardware/xiaomi",
-        "vendor/qcom/opensource/usb/etc",
     ],
 }
 
@@ -26,6 +22,13 @@ soong_config_module_type {
 soong_config_string_variable {
     name: "WIFI_SYMLINK_VERSION",
     values: ["v1", "v2"],
+}
+
+install_symlink {
+    name: "CneApp.libvndfwk_detect_jni.qti_symlink",
+    vendor: true,
+    installed_location: "app/CneApp/lib/arm64/libvndfwk_detect_jni.qti.so",
+    symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti.so",
 }
 
 install_symlink {

@@ -21,3 +21,15 @@ prebuilt_etc {
     src: "video_system_specs.json",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "media_codecs_kona.xml",
+    src: "media_codecs_kona_vendor.xml",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "media_codecs_performance_kona.xml",
+    src: "media_codecs_performance_kona.xml",
+    vendor: true,
+}

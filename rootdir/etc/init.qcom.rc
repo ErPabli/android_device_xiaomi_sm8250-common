@@ -155,7 +155,7 @@ on boot
 
     setprop wifi.interface wlan0
 
-    setprop persist.bluetooth.a2dp_offload.disabled false
+    # CLO-UMI: keep the persistent A2DP offload preference selected in Settings.
 
     setprop ro.telephony.call_ring.multiple false
 

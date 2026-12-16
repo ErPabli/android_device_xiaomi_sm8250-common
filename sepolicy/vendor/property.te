@@ -1,3 +1,6 @@
+# CLO-UMI-1262: private vendor Power HAL state, based on LineageOS libperfmgr policy.
+vendor_internal_prop(vendor_umi_powerhal_prop)
+
 vendor_internal_prop(vendor_thermal_normal_prop);
 
 vendor_internal_prop(vendor_device_prop);
