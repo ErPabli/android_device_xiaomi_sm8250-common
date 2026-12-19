@@ -9,3 +9,8 @@ r_dir_file(vendor_hal_neuralnetworks_default, vendor_public_adsprpcd_file)
 
 # Allow reading ADSP properties
 get_prop(vendor_hal_neuralnetworks_default, vendor_adsprpc_prop)
+
+# CLO-UMI: the NNAPI HAL opens the cDSP through the DSP manager HAL
+# (IDspService) when it has no direct access to the fastrpc device. Without
+# this the HAL crashes (SIGSEGV) and GCam/LMC aborts in tflite.
+hal_client_domain(vendor_hal_neuralnetworks_default, vendor_hal_dspmanager)

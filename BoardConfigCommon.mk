@@ -66,6 +66,10 @@ TARGET_NO_BOOTLOADER := true
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x546C00000000
 TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
 TARGET_NO_RAW10_CUSTOM_FORMAT := true
+# CLO-UMI: AOSPA's display-product.mk reads TARGET_NO_RAW10_CUSTOM_FORMAT before
+# BoardConfig is loaded, so gralloc never got it. Set the soong config directly so
+# RAW10/RAW12 are allocated as plain buffers (fixes GCam/LMC photo preview).
+$(call soong_config_set,gralloc,uses_no_raw10_custom_format,true)
 ifeq ($(TARGET_HAS_UDFPS),true)
 TARGET_USES_FOD_ZPOS := true
 endif
