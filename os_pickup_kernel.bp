@@ -1,0 +1,6 @@
+// Linked as kernel/xiaomi/Android.bp by the RisingOS local manifest.
+// It keeps the kernel's qti_kernel_headers apart from the one in
+// hardware/qcom-caf/common. AOSPA does not link it and needs the kernel
+// modules in the root namespace.
+soong_namespace {
+}
