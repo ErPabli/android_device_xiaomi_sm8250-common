@@ -1,0 +1,18 @@
+//
+// Copyright (C) 2026 The CLO-UMI Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// MiuiCamera opens recorded videos with an explicit intent to
+// com.miui.mediaviewer (action com.miui.mediaviewer.VIDEO_PLAY) after
+// com.miui.gallery fails. Neither exists on AOSP-based ROMs, so tapping a
+// video thumbnail did nothing. This stub takes that intent and forwards it
+// as a regular ACTION_VIEW so the user can pick any video player.
+android_app {
+    name: "MiuiMediaViewerStub",
+
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    product_specific: true,
+}

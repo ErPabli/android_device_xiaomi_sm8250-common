@@ -144,6 +144,10 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64
 
+# MiuiCamera: handle com.miui.mediaviewer.VIDEO_PLAY (video thumbnail)
+PRODUCT_PACKAGES += \
+    MiuiMediaViewerStub
+
 $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.xiaomi_sm8250)
 
 # Configstore
