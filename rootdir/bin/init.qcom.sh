@@ -319,7 +319,9 @@ case "$target" in
         start_msm_irqbalance_msmnile
         ;;
     "kona")
-        start_msm_irqbalance_kona
+        # CLO-UMI perf: the kernel balances IRQs with SBalance; running
+        # msm_irqbalance as well makes both fight over the same affinities.
+        # start_msm_irqbalance_kona
         ;;
     "lito")
         start_msm_irqbalance_lito
