@@ -155,12 +155,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64
 
-# Face: the framework always appends the "virtual" face instance and blocks
-# waiting for IVirtualHal/virtual. Ship the (inactive) virtual HAL APEX so the
-# lazy service exists, as base_product.mk already does for fingerprint.
-PRODUCT_PACKAGES += \
-    com.android.hardware.biometrics.face.virtual
-
 # MiuiCamera: handle com.miui.mediaviewer.VIDEO_PLAY (video thumbnail)
 PRODUCT_PACKAGES += \
     MiuiMediaViewerStub
