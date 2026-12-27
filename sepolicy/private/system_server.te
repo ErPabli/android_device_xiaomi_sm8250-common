@@ -1,0 +1,2 @@
+# AOSPA DcDimmingService writes the Xiaomi dimlayer node
+allow system_server sysfs_dc_dimming:file rw_file_perms;
