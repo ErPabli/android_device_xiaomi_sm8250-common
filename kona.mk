@@ -252,6 +252,9 @@ PRODUCT_PACKAGES += \
     uinput-fpc.idc \
     uinput-goodix.idc
 
+# Dolby
+$(call inherit-product, $(LOCAL_PATH)/dolby/dolby.mk)
+
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
