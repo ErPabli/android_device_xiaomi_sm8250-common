@@ -234,6 +234,11 @@
         <item>0</item> <!-- COLOR_MODE_DEFAULT    -->
     </integer-array>
 
+    <!-- Boolean indicating whether the HWC setColorTransform function can be performed efficiently
+         in hardware. Enables Night Light and the AOSPA color balance, saturation and temperature
+         controls (value taken from LineageOS vendor/lineage ce9107e2). -->
+    <bool name="config_setColorTransformAccelerated">true</bool>
+
     <!-- Whether or not wcg mode should be enabled on this device -->
     <bool name="config_enableWcgMode">true</bool>
 
