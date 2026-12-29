@@ -19,6 +19,9 @@
 # Charger
 /vendor/bin/batterysecret                                                                           u:object_r:vendor_batterysecret_exec:s0
 
+# Dolby Codec2
+/vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service\.sm8250                                        u:object_r:mediacodec_exec:s0
+
 # Fingerprint
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi                           u:object_r:hal_fingerprint_default_exec:s0
 
