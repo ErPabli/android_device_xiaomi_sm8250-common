@@ -1,0 +1,25 @@
+//
+// Copyright (C) 2026 The CLO-UMI Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Relays the AOSP color mode (Settings > Display > Colors) to the Xiaomi
+// displayfeature HAL, as MIUI does. Without it the MIUI color modes have no
+// effect and displayfeature resets the panel to Vivid on every screen on.
+// ColorService/DfWrapper are from Paranoid Android (Adithya R), with the
+// mi kona fixes from Tkiliay/Flicker372 (Solina-Development sm8250-common
+// 9fb7ac3 + da411ca).
+android_app {
+    name: "CLOUmiColorService",
+
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+
+    static_libs: [
+        "vendor.xiaomi.hardware.displayfeature-V1.0-java",
+    ],
+}

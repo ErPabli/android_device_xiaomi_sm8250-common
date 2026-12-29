@@ -159,6 +159,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     MiuiMediaViewerStub
 
+# Display color modes (Xiaomi displayfeature)
+PRODUCT_PACKAGES += \
+    CLOUmiColorService
+
 $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.xiaomi_sm8250)
 
 # Configstore

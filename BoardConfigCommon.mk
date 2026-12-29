@@ -70,6 +70,13 @@ TARGET_NO_RAW10_CUSTOM_FORMAT := true
 # BoardConfig is loaded, so gralloc never got it. Set the soong config directly so
 # RAW10/RAW12 are allocated as plain buffers (fixes GCam/LMC photo preview).
 $(call soong_config_set,gralloc,uses_no_raw10_custom_format,true)
+# CLO-UMI: same problem with TARGET_USES_DRM_PP (display-board.mk sets it in the
+# product phase, where hardware/qcom/display's Android.mk never sees it). Without it
+# libsdmcore and libsdedrm are built without PP_DRM_ENABLE and the composer never
+# programs the DSPP: color modes, Night Light and color transforms have no effect.
+# qcom-caf (LineageOS/RisingOS) always builds with -DPP_DRM_ENABLE.
+TARGET_USES_DRM_PP := true
+$(call soong_config_set,libsdedrm,uses_dpp_drp,true)
 ifeq ($(TARGET_HAS_UDFPS),true)
 TARGET_USES_FOD_ZPOS := true
 endif

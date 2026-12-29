@@ -406,3 +406,18 @@ on property:sys.boot_completed=1
     copy /vendor/etc/camera/model/ldc_model/ldc_cap_policy /data/vendor/camera/model/ldc_model/ldc_cap_policy
     chown cameraserver audio  /data/vendor/camera/model/ldc_model/ldc_cap_policy
     chmod 0777 /data/vendor/camera/model/ldc_model/ldc_cap_policy
+
+# CLO-UMI: Xiaomi displayfeature daemon (as in MIUI stock init.target.rc)
+service displayfeature /vendor/bin/displayfeature
+    class late_start
+    user root
+    group root
+
+on property:init.svc.surfaceflinger=stopped
+    stop displayfeature
+
+on property:init.svc.surfaceflinger=running
+    start displayfeature
+
+on property:init.svc.surfaceflinger=restarting
+    stop displayfeature

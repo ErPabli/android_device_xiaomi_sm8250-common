@@ -107,3 +107,8 @@
 
 # CLO-UMI-1024: same SELinux domain as the original Qualcomm Keymaster 4.0 binary.
 /vendor/bin/hw/umi_keymaster_storage_service    u:object_r:vendor_hal_keymaster_qti_exec:s0
+
+# Displayfeature
+/vendor/bin/displayfeature                                                                          u:object_r:vendor_displayfeature_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service                                u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
+/dev/mi_display/disp_feature                                                                        u:object_r:graphics_device:s0
