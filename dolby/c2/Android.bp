@@ -14,15 +14,28 @@ cc_binary {
     relative_install_path: "hw",
     compile_multilib: "64",
     srcs: ["service.cpp"],
+    // Same order as the prebuilt service. libcodec2_vndk-aidl and libcodec2_vndk
+    // export the same symbols, and so do their siblings: the -aidl/-dolby ones
+    // must be found first or the decoder and libcodec2_hidl@1.0 end up using
+    // different block pool registries.
     shared_libs: [
-        "android.hardware.media.c2@1.0",
+        "libaconfig_storage_read_api_cc",
+        "server_configurable_flags",
+        "libstagefright_aidl_bufferpool2",
+        "android.hardware.media.c2-V1-ndk",
+        "libcodec2_hal_common-aidl",
+        "libcodec2_hidl_plugin-dolby",
+        "libcodec2_aidl-dolby",
         "libbase",
-        "libbinder",
+        "liblog",
         "libcodec2",
-        "libcodec2_hidl@1.0",
-        "libcodec2_store_dolby",
-        "libhidlbase",
         "libutils",
+        "android.hardware.media.c2@1.0",
+        "libcodec2_hidl@1.0",
+        "libcodec2_vndk-aidl",
+        "libhidlbase",
+        "libbinder",
+        "libcodec2_store_dolby",
     ],
     cflags: [
         "-Wall",
