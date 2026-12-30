@@ -1,0 +1,45 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: ["hardware/dolby"],
+}
+
+cc_binary {
+    name: "vendor.dolby.media.c2@1.0-service.sm8250",
+    init_rc: ["vendor.dolby.media.c2@1.0-service.sm8250.rc"],
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["service.cpp"],
+    // Same order as the prebuilt service. libcodec2_vndk-aidl and libcodec2_vndk
+    // export the same symbols, and so do their siblings: the -aidl/-dolby ones
+    // must be found first or the decoder and libcodec2_hidl@1.0 end up using
+    // different block pool registries.
+    shared_libs: [
+        "libaconfig_storage_read_api_cc",
+        "server_configurable_flags",
+        "libstagefright_aidl_bufferpool2",
+        "android.hardware.media.c2-V1-ndk",
+        "libcodec2_hal_common-aidl",
+        "libcodec2_hidl_plugin-dolby",
+        "libcodec2_aidl-dolby",
+        "libbase",
+        "liblog",
+        "libcodec2",
+        "libutils",
+        "android.hardware.media.c2@1.0",
+        "libcodec2_hidl@1.0",
+        "libcodec2_vndk-aidl",
+        "libhidlbase",
+        "libbinder",
+        "libcodec2_store_dolby",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
