@@ -401,8 +401,6 @@
       "Value": "2597"
     },
     {
-    },
-    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 5000,
